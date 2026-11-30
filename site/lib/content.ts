@@ -13,6 +13,10 @@ interface Fact {
   value: string;
   label: string;
 }
+interface Faq {
+  q: string;
+  a: string;
+}
 interface Article {
   slug: string;
   category: string;
@@ -66,6 +70,20 @@ interface SiteContent {
     back: string;
     articles: Article[];
   };
+  region: {
+    eyebrow: string;
+    heading: [string, string];
+    body: string;
+    districts: string[];
+    note: string;
+    photoAlt: string;
+  };
+  faq: {
+    eyebrow: string;
+    heading: [string, string];
+    intro: string;
+    items: Faq[];
+  };
   contact: {
     eyebrow: string;
     heading: [string, string];
@@ -82,6 +100,15 @@ interface SiteContent {
     mapOpen: string;
     kvkkLabel: string;
     kvkkHref: string;
+    attorneyLabel: string;
+    attorneyName: string;
+    barLabel: string;
+    barName: string;
+    registryLabel: string;
+    registryNo: string;
+    whatsappLabel: string;
+    whatsappAria: string;
+    whatsappMessage: string;
   };
   footer: {
     homeAria: string;
@@ -107,6 +134,7 @@ export const content: Record<Lang, SiteContent> = {
         { label: 'Çalışma Alanlarımız', id: 'uzmanlik' },
         { label: 'Yaklaşımımız', id: 'yaklasim' },
         { label: 'Yayınlar', id: 'yayinlar' },
+        { label: 'SSS', id: 'sss' },
       ],
       menuOpen: 'Kapat −',
       menuClosed: 'Menü +',
@@ -331,8 +359,62 @@ export const content: Record<Lang, SiteContent> = {
         },
       ],
     },
+    region: {
+      eyebrow: '05 / NEVŞEHİR VE İLÇELERİ',
+      heading: ['Kapadokya’nın kalbinde,', 'her ilçeye yakın.'],
+      body: 'Büromuz, Kapadokya’nın ortasında, Nevşehir Merkez’de bulunuyor. Avanos’tan Kozaklı’ya, Ürgüp’ten Derinkuyu’ya kadar Nevşehir’in her ilçesinden gelen hukuki talepleri aynı dikkatle dinliyoruz. İlk değerlendirmeyi telefonla yapabilir, yüz yüze görüşmeyi büromuzda planlayabiliriz.',
+      districts: [
+        'Merkez',
+        'Acıgöl',
+        'Avanos',
+        'Derinkuyu',
+        'Gülşehir',
+        'Hacıbektaş',
+        'Kozaklı',
+        'Ürgüp',
+      ],
+      note: 'Tek büromuz Nevşehir Merkez’dedir; ilçelerde şube veya irtibat ofisimiz bulunmamaktadır.',
+      photoAlt:
+        'Kapadokya’da peribacaları ve vadilerin üzerinde süzülen sıcak hava balonları',
+    },
+    faq: {
+      eyebrow: '06 / SIKÇA SORULAN SORULAR',
+      heading: ['Aklınızdaki sorular,', 'kısa yanıtlar.'],
+      intro:
+        'Büromuza ulaşmadan önce en sık merak edilen konuları sizin için derledik.',
+      items: [
+        {
+          q: 'Görüşme için nasıl randevu alabilirim?',
+          a: 'Bizi telefonla arayabilir, aynı numaraya WhatsApp’tan yazabilir ya da e-posta gönderebilirsiniz. Görüşmenin günü, saati ve büroda mı yoksa telefonla mı yapılacağı ilk temasta birlikte belirlenir.',
+        },
+        {
+          q: 'İfadeye çağrıldım; avukatla gitmem gerekir mi?',
+          a: 'Kolluk veya savcılıkta ifade verirken avukat yardımından yararlanma ve susma hakkınız vardır; bu haklar ifade alınmadan önce size hatırlatılmak zorundadır. Bazı durumlarda avukat bulunması zaten zorunludur. İfadeye gitmeden önce bir avukatla görüşmek, hakkınızdaki iddiayı ve vereceğiniz cevapların sonuçlarını anlamanıza yardımcı olur.',
+        },
+        {
+          q: 'Kira artışı ya da tahliye konusunda anlaşmazlık yaşıyorum; nereden başlamalıyım?',
+          a: 'Önce kira sözleşmenizi, ödeme dekontlarınızı ve taraflar arasındaki yazışmaları bir araya getirin. İhtarname, kira tespit veya tahliye davası gibi yollardan hangisinin uygun olduğu; sözleşmenin süresine ve somut duruma göre değişir. Kira uyuşmazlıklarının çoğunda dava açmadan önce arabulucuya başvurmak zorunludur; bu aşamayı da birlikte planlıyoruz.',
+        },
+        {
+          q: 'Görüşmeye gelirken yanımda neler olmalı?',
+          a: 'Kimliğinizle birlikte konuyla ilgili elinizdeki belgeleri getirmeniz yeterlidir: sözleşmeler, tapu veya kira belgeleri, size ulaşan tebligatlar, mahkeme ya da savcılık evrakı ve varsa dosya numarası. Süreli bir tebligat aldıysanız tebliğ tarihini mutlaka belirtin; bazı itiraz ve başvuru süreleri çok kısadır.',
+        },
+        {
+          q: 'Ürgüp, Avanos ya da başka bir ilçede yaşıyorum; büroya gelmem gerekir mi?',
+          a: 'İlk değerlendirmeyi telefonla yapabilir, belgelerinizi daha sonra paylaşabilirsiniz. Nevşehir’in tüm ilçelerinden gelen talepleri karşılıyoruz; yüz yüze görüşmeler ise Nevşehir Merkez’deki büromuzda yapılır.',
+        },
+        {
+          q: 'Avukatlık ücreti nasıl belirleniyor?',
+          a: 'Ücret; işin türüne, kapsamına ve gerektireceği emeğe göre belirlenir ve Türkiye Barolar Birliği’nin her yıl yayımladığı Avukatlık Asgari Ücret Tarifesi’nin altında olamaz. Ücret ve ödeme koşulları, çalışmaya başlamadan önce yazılı olarak netleştirilir.',
+        },
+        {
+          q: 'WhatsApp’tan yazarken nelere dikkat etmeliyim?',
+          a: 'İlk mesajınızda adınızı, konunun kısa bir özetini ve varsa yaklaşan bir süre ya da duruşma tarihini yazmanız yeterlidir. Kimlik fotoğrafı, sağlık raporu gibi hassas belgeleri veya dosyanın tamamını göndermeden önce, belgelerin nasıl paylaşılacağını büromuzla netleştirmenizi öneririz.',
+        },
+      ],
+    },
     contact: {
-      eyebrow: '05 / İLETİŞİM',
+      eyebrow: '07 / İLETİŞİM',
       heading: ['Bir konuşmayla', 'başlayalım.'],
       linkText: 'Hukuki sürecinizi birlikte değerlendirelim',
       officeName: 'DİLER HUKUK & DANIŞMANLIK',
@@ -348,6 +430,16 @@ export const content: Record<Lang, SiteContent> = {
       mapQuery: 'Doğa İş Merkezi, Mustafa Parmaksız Cd. No:29, Nevşehir',
       mapTitle: 'Büro konumu — Google Haritalar',
       mapOpen: 'Google Haritalar’da aç',
+      attorneyLabel: 'Avukat',
+      attorneyName: 'Av. Deniz DİLER',
+      barLabel: 'Baro',
+      barName: 'Nevşehir Barosu',
+      registryLabel: 'Sicil No',
+      registryNo: '545',
+      whatsappLabel: 'WhatsApp',
+      whatsappAria: 'WhatsApp üzerinden yazın',
+      whatsappMessage:
+        'Merhaba, görüşme talebim hakkında bilgi almak istiyorum.',
       kvkkLabel: 'KVKK Aydınlatma Metni',
       kvkkHref: 'https://www.kvkk.gov.tr/Icerik/2033/Aydinlatma-Yukumlulugu-',
     },
@@ -357,6 +449,8 @@ export const content: Record<Lang, SiteContent> = {
       nav: [
         { label: 'Hakkımızda', href: '/#hakkimizda' },
         { label: 'Çalışma Alanlarımız', href: '/#uzmanlik' },
+        { label: 'Nevşehir ve İlçeleri', href: '/#nevsehir' },
+        { label: 'SSS', href: '/#sss' },
         { label: 'İletişim', href: '/#iletisim' },
         { label: 'Başa dön ↑', href: '#' },
       ],
@@ -379,6 +473,7 @@ export const content: Record<Lang, SiteContent> = {
         { label: 'Practice Areas', id: 'uzmanlik' },
         { label: 'Our Approach', id: 'yaklasim' },
         { label: 'Insights', id: 'yayinlar' },
+        { label: 'FAQ', id: 'sss' },
       ],
       menuOpen: 'Close −',
       menuClosed: 'Menu +',
@@ -603,8 +698,62 @@ export const content: Record<Lang, SiteContent> = {
         },
       ],
     },
+    region: {
+      eyebrow: '05 / NEVŞEHİR & DISTRICTS',
+      heading: ['In the heart of Cappadocia,', 'close to every district.'],
+      body: 'Our office is in central Nevşehir, in the middle of Cappadocia. From Avanos to Kozaklı and from Ürgüp to Derinkuyu, we give legal enquiries from every district of the province the same attention. An initial assessment can be made by phone, and in-person meetings can be arranged at our office.',
+      districts: [
+        'Merkez',
+        'Acıgöl',
+        'Avanos',
+        'Derinkuyu',
+        'Gülşehir',
+        'Hacıbektaş',
+        'Kozaklı',
+        'Ürgüp',
+      ],
+      note: 'Our only office is in central Nevşehir; we have no branch or liaison office in the districts.',
+      photoAlt:
+        'Hot air balloons drifting over the fairy chimneys and valleys of Cappadocia',
+    },
+    faq: {
+      eyebrow: '06 / FREQUENTLY ASKED QUESTIONS',
+      heading: ['Your questions,', 'brief answers.'],
+      intro:
+        'We have gathered the topics people most often ask about before contacting our office.',
+      items: [
+        {
+          q: 'How can I book a consultation?',
+          a: 'You can call us, message the same number on WhatsApp or send an email. The day and time of the meeting, and whether it takes place at the office or by phone, are agreed at first contact.',
+        },
+        {
+          q: 'I have been summoned to give a statement; do I need a lawyer with me?',
+          a: 'When giving a statement to the police or the public prosecutor, you have the right to legal assistance and the right to remain silent, and you must be reminded of these rights before the statement is taken. In some cases the presence of a lawyer is mandatory. Speaking with a lawyer beforehand helps you understand the allegation against you and the consequences of your answers.',
+        },
+        {
+          q: 'I am in a dispute over a rent increase or an eviction; where should I start?',
+          a: 'First gather your lease, payment receipts and any correspondence between the parties. Whether a formal notice, a rent determination action or an eviction action is the right route depends on the term of the lease and the specific circumstances. For most rental disputes, applying to a mediator is mandatory before filing a lawsuit; we plan that stage with you as well.',
+        },
+        {
+          q: 'What should I bring to the meeting?',
+          a: 'Bring your ID together with any documents related to the matter: contracts, title deed or lease documents, notifications you have received, court or prosecution papers and the case number if there is one. If you have received a notification with a deadline, be sure to mention the date it was served; some objection and application periods are very short.',
+        },
+        {
+          q: 'I live in Ürgüp, Avanos or another district; do I need to come to the office?',
+          a: 'The initial assessment can be made by phone and your documents shared afterwards. We take on matters from every district of Nevşehir; in-person meetings are held at our office in central Nevşehir.',
+        },
+        {
+          q: 'How are attorney fees determined?',
+          a: 'Fees depend on the type and scope of the work and the effort it requires, and cannot be lower than the Minimum Attorney Fee Tariff published annually by the Union of Turkish Bar Associations. Fees and payment terms are agreed in writing before the work begins.',
+        },
+        {
+          q: 'What should I keep in mind when messaging on WhatsApp?',
+          a: 'In your first message, your name, a brief summary of the matter and any upcoming deadline or hearing date are enough. Before sending sensitive documents such as ID photos or medical reports, or the whole case file, we recommend agreeing with our office on how documents will be shared.',
+        },
+      ],
+    },
     contact: {
-      eyebrow: '05 / CONTACT',
+      eyebrow: '07 / CONTACT',
       heading: ['Let’s start with', 'a conversation.'],
       linkText: 'Let’s assess your legal matter together',
       officeName: 'DİLER LAW & CONSULTANCY',
@@ -620,6 +769,16 @@ export const content: Record<Lang, SiteContent> = {
       mapQuery: 'Doğa İş Merkezi, Mustafa Parmaksız Cd. No:29, Nevşehir',
       mapTitle: 'Office location — Google Maps',
       mapOpen: 'Open in Google Maps',
+      attorneyLabel: 'Attorney',
+      attorneyName: 'Att. Deniz DİLER',
+      barLabel: 'Bar Association',
+      barName: 'Nevşehir Bar Association',
+      registryLabel: 'Registration No.',
+      registryNo: '545',
+      whatsappLabel: 'WhatsApp',
+      whatsappAria: 'Message us on WhatsApp',
+      whatsappMessage:
+        'Hello, I would like some information about arranging a consultation.',
       kvkkLabel: 'KVKK Privacy Notice',
       kvkkHref: 'https://www.kvkk.gov.tr/Icerik/2033/Aydinlatma-Yukumlulugu-',
     },
@@ -629,6 +788,8 @@ export const content: Record<Lang, SiteContent> = {
       nav: [
         { label: 'About Us', href: '/#hakkimizda' },
         { label: 'Practice Areas', href: '/#uzmanlik' },
+        { label: 'Nevşehir & Districts', href: '/#nevsehir' },
+        { label: 'FAQ', href: '/#sss' },
         { label: 'Contact', href: '/#iletisim' },
         { label: 'Back to top ↑', href: '#' },
       ],

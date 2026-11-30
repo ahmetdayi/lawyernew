@@ -4,7 +4,7 @@ import { LanguageProvider, SkipLink } from '@/lib/i18n';
 import { content } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
 
-const { meta, contact, expertise } = content.tr;
+const { meta, contact, expertise, region } = content.tr;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,7 +60,12 @@ const jsonLd = {
   hasMap:
     'https://www.google.com/maps/search/?api=1&query=' +
     encodeURIComponent(contact.mapQuery),
-  areaServed: { '@type': 'City', name: 'Nevşehir' },
+  areaServed: [
+    { '@type': 'City', name: 'Nevşehir' },
+    ...region.districts
+      .filter((d) => d !== 'Merkez')
+      .map((d) => ({ '@type': 'AdministrativeArea', name: d + ', Nevşehir' })),
+  ],
   knowsAbout: expertise.areas.map((a) => a.title),
   founder: {
     '@type': 'Person',
@@ -76,7 +81,12 @@ const jsonLd = {
       '@type': 'CollegeOrUniversity',
       name: 'Selçuk Üniversitesi Hukuk Fakültesi',
     },
-    memberOf: { '@type': 'Organization', name: 'Nevşehir Barosu' },
+    memberOf: { '@type': 'Organization', name: contact.barName },
+    identifier: {
+      '@type': 'PropertyValue',
+      name: contact.barName + ' sicil numarası',
+      value: contact.registryNo,
+    },
     knowsAbout: [
       'Ceza Hukuku',
       'Kira Hukuku',
